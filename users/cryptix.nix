@@ -5,6 +5,7 @@
   imports = [ 
     ../modules/guilefetch.nix 
     inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
   environment.sessionVariables = {
@@ -236,6 +237,9 @@
     };
     home.stateVersion = "25.11";
   };
+
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 
 ##  Virtual Machine  ##
   virtualisation.libvirtd = {

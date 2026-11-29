@@ -16,6 +16,7 @@
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
     };
+    luciole.url = "github:noctalia-dev/luciole";
     umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
