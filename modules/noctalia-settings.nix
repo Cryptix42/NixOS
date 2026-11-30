@@ -192,6 +192,7 @@ let
           "gtk4"
           "ghostty"
           "kitty"
+          "luciole"
           "niri"
           "qt"
           "umbriel"

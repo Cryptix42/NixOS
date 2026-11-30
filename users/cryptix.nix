@@ -1,9 +1,25 @@
 { config, pkgs, inputs, stable, beam, ... }:
+let
 
-{
+  desert-dark-icon-theme = pkgs.stdenvNoCC.mkDerivation {
+    pname = "desert-dark-icons";
+    version = "2025-12-08";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "L4ki";
+      repo = "Desert-Plasma-Themes";
+      rev = "main"; # Pin to a specific commit hash for reproducibility
+      hash = "sha256-p26enJqNhV+tEhRG7tqP5lOlgYie0GmNpETl3VJlE7Q="; # Replace with actual hash on first build
+    };
+
+    installPhase = ''
+      mkdir -p $out/share/icons
+      cp -r "Desert Icons Themes/Desert-Dark-Icons" $out/share/icons/
+    '';
+  };
+in {
 
   imports = [ 
-    ../modules/guilefetch.nix 
     inputs.umbriel.nixosModules.default
     inputs.luciole.nixosModules.default
   ];
@@ -119,6 +135,21 @@
       matugen
       xdg-utils      
       adw-gtk3
+      nwg-icon-picker
+
+      ##  Icon Themes  ##
+      faba-icon-theme
+      numix-icon-theme
+      humanity-icon-theme
+      tela-icon-theme
+      colloid-icon-theme
+      papirus-icon-theme
+      papirus-maia-icon-theme
+      nordzy-icon-theme
+      dracula-icon-theme
+      hicolor-icon-theme
+      vimix-icon-theme
+      desert-dark-icon-theme
 
       ## Needed for Niri WM functionality ##
       fuzzel # App launcher
