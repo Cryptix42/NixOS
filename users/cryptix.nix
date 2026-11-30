@@ -109,7 +109,7 @@ in {
 
       ## GUI Tools ##
       pycharm
-      clion
+#      clion
       godot
       obs-studio # Video recording and streaming
       foliate # Ebook and PDF reader
