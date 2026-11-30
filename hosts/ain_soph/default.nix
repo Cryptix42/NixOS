@@ -27,12 +27,6 @@
     kernelPackages = pkgs.linuxPackages_latest;
   };
 
-#  sops = {
-#    defaultSopsFile = ../../secrets/secrets.yaml;
-#    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
-#    secrets.tailscale-authkey = { };
-#  };
-
   environment.shellAliases = {
     tmux-server-1 = "sudo tmux -S /run/minecraft/family.sock attach";
   };
