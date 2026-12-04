@@ -275,7 +275,20 @@ in {
 ##  Virtual Machine  ##
   virtualisation.libvirtd = {
     enable = true;	
-    qemu.swtpm.enable = true;
+    qemu = { 
+      swtpm.enable = true;
+      package = pkgs.qemu_kvm;
+      runAsRoot = true;
+    };
+    extraConfig = ''
+      cgroup_device_acl = [
+        "/dev/null", "/dev/full", "/dev/zero",
+        "/dev/random", "/dev/urandom",
+        "/dev/ptmx", "/dev/kvm",
+        "/dev/dri/renderD128",
+        "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset"
+      ]
+    '';
   };
   programs.virt-manager.enable = true;
   

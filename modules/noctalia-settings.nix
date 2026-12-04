@@ -181,6 +181,8 @@ let
     };
     theme = {
       mode = "dark";
+      pure_black_dark = true;
+      shell_mode = "dark";
       source = "wallpaper";
       templates = {
         builtin_ids = [
@@ -216,12 +218,12 @@ let
           "yazi"
         ];
       };
-      wallpaper_scheme = "m3-rainbow";
+      wallpaper_scheme = "dysfunctional";
     };
     wallpaper = {
       directory = "/home/cryptix/Pictures/Wallpapers";
       fill_color = "on_secondary";
-      fill_mode = "fit";
+      fill_mode = "center";
       transition_on_startup = true;
     };
     widget = {
