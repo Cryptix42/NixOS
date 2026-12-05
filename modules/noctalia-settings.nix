@@ -39,7 +39,44 @@ let
       start = [ "session" "control-center" "launcher" "sysmon" "battery" "widget" ];
     };
     config_version = 20;
-    desktop_widgets.enabled = false;
+    desktop_widgets = {
+      grid = {
+        cell_size = 16;
+        major_interval = 4;
+        visible = true;
+      };
+      schema_version = 2;
+      widget = {
+        desktop-widget-0000000000000001 = {
+          box_height = 0.0;
+          box_width = 0.0;
+          cx = 170.0;
+          cy = 204.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings.background = false;
+          type = "fancy_audio_visualizer";
+        };
+        desktop-widget-0000000000000002 = {
+          box_height = 96.0;
+          box_width = 288.0;
+          cx = 160.0;
+          cy = 412.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            bands = 32;
+            show_when_idle = true;
+          };
+          type = "audio_visualizer";
+        };
+      };
+      widget_order = [ "desktop-widget-0000000000000001" "desktop-widget-0000000000000002" ];
+    };
     dock.background_opacity = 0.59999998658895493;
     location.address = "Emigsville, PA";
     lockscreen = {
@@ -48,7 +85,6 @@ let
       tint_intensity = 0.4999999888241291;
     };
     lockscreen_widgets = {
-      enabled = false;
       grid = {
         cell_size = 16;
         major_interval = 4;
@@ -109,6 +145,7 @@ let
       password_style = "random";
       polkit_agent = true;
       settings_show_advanced = true;
+      umbriel_audio_provider_enabled = true;
     };
     theme = {
       mode = "dark";
