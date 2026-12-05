@@ -12,7 +12,6 @@ let
   settings = {
     bar.default = {
       background_opacity = 0.69999998435378075;
-      capsule = true;
       center = [
         "workspaces"
         "clock"
@@ -91,34 +90,100 @@ let
         visible = true;
       };
       schema_version = 2;
-      widget."lockscreen-login-box@eDP-1" = {
-        box_height = 196.0;
-        box_width = 720.0;
-        cx = 960.0;
-        cy = 961.0;
-        output = "eDP-1";
-        placement_height = 1080.0;
-        placement_width = 1920.0;
-        rotation = 0.0;
-        settings = {
-          background_color = "surface_container";
-          background_opacity = 0.88;
-          background_radius = 12.0;
-          center_password_text = false;
-          input_opacity = 1.0;
-          input_radius = 6.0;
-          layout = "regular";
-          show_caps_lock = true;
-          show_keyboard_layout = true;
-          show_login_button = true;
-          show_media = true;
-          show_session_buttons = true;
-          show_unlock_hint = true;
-          show_weather = true;
+      widget = {
+        "lockscreen-login-box@DP-3" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 1280.0;
+          cy = 1258.0;
+          output = "DP-3";
+          placement_height = 1440.0;
+          placement_width = 2560.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
         };
-        type = "login_box";
+        "lockscreen-login-box@HDMI-A-1" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.0;
+          cy = 898.0;
+          output = "HDMI-A-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
+        "lockscreen-login-box@eDP-1" = {
+          box_height = 196.0;
+          box_width = 720.0;
+          cx = 960.0;
+          cy = 961.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
       };
-      widget_order = [ "lockscreen-login-box@eDP-1" ];
+      widget_order = [
+        "lockscreen-login-box@eDP-1"
+        "lockscreen-login-box@DP-3"
+        "lockscreen-login-box@HDMI-A-1"
+      ];
     };
     notification.background_opacity = 0.59999998658895493;
     osd.background_opacity = 0.59999998658895493;
@@ -129,6 +194,11 @@ let
       };
       "dmopp/settings-to-nix".target_path = "/home/cryptix/NixOS/modules/noctalia-settings.nix";
       "mindnbytes/nix-status".flake_dir = "/home/cryptix/NixOS";
+      "noctalia/wallhaven" = {
+        api_key = "TjZoLsXEh3d5269dXLoto7Li2pl7Uuv8";
+        browser_placement = "floating";
+        download_dir = "/home/cryptix/Pictures/Wallpapers";
+      };
     };
     plugins.enabled = [
       "noctalia/wallhaven"
@@ -148,8 +218,12 @@ let
       umbriel_audio_provider_enabled = true;
     };
     theme = {
+      builtin = "Noctalia";
+      community_palette = "Occult Umbral";
       mode = "dark";
-      source = "wallpaper";
+      pure_black_dark = true;
+      shell_mode = "dark";
+      source = "community";
       templates = {
         builtin_ids = [
           "alacritty"
@@ -160,6 +234,7 @@ let
           "gtk4"
           "ghostty"
           "kitty"
+          "luciole"
           "niri"
           "qt"
           "umbriel"
@@ -183,16 +258,18 @@ let
           "yazi"
         ];
       };
-      wallpaper_scheme = "m3-rainbow";
+      wallpaper_scheme = "dysfunctional";
     };
     wallpaper = {
-      directory = "~/Pictures/wallpapers";
+      directory = "/home/cryptix/Pictures/Wallpapers";
       fill_color = "on_secondary";
-      fill_mode = "span";
+      fill_mode = "center";
+      transition = [ "crt" ];
       transition_on_startup = true;
     };
     widget = {
       bar.type = "naijnus/flatpak-bg:bar";
+      clock.format = "{:%I:%M %p}";
       file-search.type = "nightwatch75/file-search:file-search";
       status.type = "mindnbytes/nix-status:status";
       updates.type = "dmopp/nixos-updates:updates";

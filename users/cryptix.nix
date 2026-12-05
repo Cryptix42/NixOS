@@ -1,10 +1,27 @@
 { config, pkgs, inputs, stable, beam, ... }:
+let
 
-{
+  desert-dark-icon-theme = pkgs.stdenvNoCC.mkDerivation {
+    pname = "desert-dark-icons";
+    version = "2025-12-08";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "L4ki";
+      repo = "Desert-Plasma-Themes";
+      rev = "main"; # Pin to a specific commit hash for reproducibility
+      hash = "sha256-p26enJqNhV+tEhRG7tqP5lOlgYie0GmNpETl3VJlE7Q="; # Replace with actual hash on first build
+    };
+
+    installPhase = ''
+      mkdir -p $out/share/icons
+      cp -r "Desert Icons Themes/Desert-Dark-Icons" $out/share/icons/
+    '';
+  };
+in {
 
   imports = [ 
-    ../modules/guilefetch.nix 
     inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
   environment.sessionVariables = {
@@ -92,7 +109,7 @@
 
       ## GUI Tools ##
       pycharm
-      clion
+#      clion
       godot
       obs-studio # Video recording and streaming
       foliate # Ebook and PDF reader
@@ -118,6 +135,21 @@
       matugen
       xdg-utils      
       adw-gtk3
+      nwg-icon-picker
+
+      ##  Icon Themes  ##
+      faba-icon-theme
+      numix-icon-theme
+      humanity-icon-theme
+      tela-icon-theme
+      colloid-icon-theme
+      papirus-icon-theme
+      papirus-maia-icon-theme
+      nordzy-icon-theme
+      dracula-icon-theme
+      hicolor-icon-theme
+      vimix-icon-theme
+      desert-dark-icon-theme
 
       ## Needed for Niri WM functionality ##
       fuzzel # App launcher
@@ -166,7 +198,7 @@
     programs.umbriel = {
       enable = true;
       settings = {
-        general.autostart = [ "noctalia" ];
+        general.autostart = [ "wezterm" ];
         layout.gap = 5;
         input.keyboard.layout = "us";
         input.cursor.follows_focus = true;
@@ -237,10 +269,31 @@
     home.stateVersion = "25.11";
   };
 
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
+
 ##  Virtual Machine  ##
+  systemd.services.libvirtd.environment = {
+    LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+    __EGL_VENDOR_LIBRARY_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d";
+  };
   virtualisation.libvirtd = {
     enable = true;	
-    qemu.swtpm.enable = true;
+    qemu = { 
+      swtpm.enable = true;
+      package = pkgs.qemu_kvm;
+      runAsRoot = true;
+      verbatimConfig = ''
+        namespaces = []
+        cgroup_device_acl = [
+          "/dev/null", "/dev/full", "/dev/zero",
+          "/dev/random", "/dev/urandom", "/dev/ptmx", "/dev/kvm",
+          "/dev/dri/renderD128",
+          "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset", "/dev/nvidia-uvm"
+        ]
+      '';
+    };
+
   };
   programs.virt-manager.enable = true;
   

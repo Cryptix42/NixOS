@@ -19,7 +19,7 @@
       obsidian # Markdown notes app
       inputs.zen-browser.packages.x86_64-linux.default # Visually minimal Firefox browser
       localsend # LAN filesharing
-      ghostty # Terminal emulator
+      foot # Terminal emulator
       feh # Minimal image viewer
       mpv # Minimal video player
       zathuraPkgs.zathuraWrapper # Minimal document viewer with plugins (PDF, PostScript, DjVu, etc)
@@ -35,6 +35,7 @@
       bat # text colored alt to cat
       dsearch # CLI fuzzy find filesystem search  
       fzf # CLI fuzzy find filesystem search
+
     ];
   };
 
