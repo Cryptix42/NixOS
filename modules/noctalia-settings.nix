@@ -159,7 +159,8 @@ let
       "dmopp/settings-to-nix".target_path = "/home/cryptix/NixOS/modules/noctalia-settings.nix";
       "mindnbytes/nix-status".flake_dir = "/home/cryptix/NixOS";
       "noctalia/wallhaven" = {
-        api_key = "hvuuvB47FlY1eOYTFC2PaGuuXcwTyHqo";
+        api_key = "TjZoLsXEh3d5269dXLoto7Li2pl7Uuv8";
+        browser_placement = "floating";
         download_dir = "/home/cryptix/Pictures/Wallpapers";
       };
     };
@@ -180,10 +181,12 @@ let
       settings_show_advanced = true;
     };
     theme = {
+      builtin = "Noctalia";
+      community_palette = "Occult Umbral";
       mode = "dark";
       pure_black_dark = true;
       shell_mode = "dark";
-      source = "wallpaper";
+      source = "community";
       templates = {
         builtin_ids = [
           "alacritty"
@@ -224,6 +227,7 @@ let
       directory = "/home/cryptix/Pictures/Wallpapers";
       fill_color = "on_secondary";
       fill_mode = "center";
+      transition = [ "crt" ];
       transition_on_startup = true;
     };
     widget = {

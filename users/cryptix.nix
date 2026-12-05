@@ -198,7 +198,7 @@ in {
     programs.umbriel = {
       enable = true;
       settings = {
-        general.autostart = [ "noctalia" ];
+        general.autostart = [ "wezterm" ];
         layout.gap = 5;
         input.keyboard.layout = "us";
         input.cursor.follows_focus = true;
@@ -273,22 +273,27 @@ in {
   services.gvfs.enable = true;
 
 ##  Virtual Machine  ##
+  systemd.services.libvirtd.environment = {
+    LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+    __EGL_VENDOR_LIBRARY_DIRS = "/run/opengl-driver/share/glvnd/egl_vendor.d";
+  };
   virtualisation.libvirtd = {
     enable = true;	
     qemu = { 
       swtpm.enable = true;
       package = pkgs.qemu_kvm;
       runAsRoot = true;
+      verbatimConfig = ''
+        namespaces = []
+        cgroup_device_acl = [
+          "/dev/null", "/dev/full", "/dev/zero",
+          "/dev/random", "/dev/urandom", "/dev/ptmx", "/dev/kvm",
+          "/dev/dri/renderD128",
+          "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset", "/dev/nvidia-uvm"
+        ]
+      '';
     };
-    extraConfig = ''
-      cgroup_device_acl = [
-        "/dev/null", "/dev/full", "/dev/zero",
-        "/dev/random", "/dev/urandom",
-        "/dev/ptmx", "/dev/kvm",
-        "/dev/dri/renderD128",
-        "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset"
-      ]
-    '';
+
   };
   programs.virt-manager.enable = true;
   
