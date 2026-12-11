@@ -10,6 +10,11 @@
 { pkgs ? import <nixpkgs> { } }:
 let
   settings = {
+    accessibility.ui_scale = 1.300000011920929;
+    audio = {
+      enable_overdrive = true;
+      spectrum_frame_rate = 30;
+    };
     bar.default = {
       background_opacity = 0.69999998435378075;
       center = [
@@ -172,19 +177,39 @@ let
       "naijnus/flatpak-bg"
       "nightwatch75/file-search"
       "samuelskovbakke/calculator-plus"
+      "barrulus/umbriel-shaders"
+      "muhammadessam/umbriel-monitor-control"
     ];
     shell = {
+      animation = {
+        enabled = false;
+        speed = 4.0;
+      };
+      corner_radius_scale = 0.0;
+      external_ip_enabled = true;
+      font_family = "GoMono Nerd Font";
+      launcher = {
+        app_grid = true;
+        compact = true;
+      };
       niri_overview_type_to_launch_enabled = true;
-      panel.transparency_mode = "glass";
+      panel = {
+        border_color = "primary_container";
+        clipboard_placement = "attached";
+        polkit_placement = "attached";
+      };
       password_style = "random";
       polkit_agent = true;
+      popup_shadows = false;
       settings_show_advanced = true;
+      shadow.alpha = 0.36999999172985554;
+      show_close_buttons = false;
+      umbriel_audio_provider_enabled = true;
     };
     theme = {
       builtin = "Noctalia";
       community_palette = "Occult Umbral";
       mode = "dark";
-      pure_black_dark = true;
       shell_mode = "dark";
       source = "community";
       templates = {
@@ -193,6 +218,7 @@ let
           "btop"
           "cava"
           "emacs"
+          "foot"
           "gtk3"
           "gtk4"
           "ghostty"
@@ -201,6 +227,7 @@ let
           "niri"
           "qt"
           "umbriel"
+          "wezterm"
         ];
         community_ids = [
           "qutebrowser"
@@ -216,6 +243,8 @@ let
           "fastfetch"
           "obs"
           "zathura"
+          "thunar"
+          "eza"
           "fzf"
           "tmux"
           "yazi"
@@ -230,6 +259,7 @@ let
       transition = [ "crt" ];
       transition_on_startup = true;
     };
+    weather.unit = "imperial";
     widget = {
       bar.type = "naijnus/flatpak-bg:bar";
       clock.format = "{:%I:%M %p}";

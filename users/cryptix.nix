@@ -27,7 +27,7 @@ in {
   environment.sessionVariables = {
     EDITOR = "micro";
   };
-  
+
   users.users.cryptix = {
     isNormalUser = true;
     description = "Jonathan";
@@ -86,7 +86,6 @@ in {
       python314Packages.python-lsp-server # Python LSP
       clang-tools # extra clang tooling + C/C++ LSP
       guile-lsp-server # Guile LSP
-##      chickenPackages_5.chickenEggs.lsp-server # Chicken LSP
       akkuPackages.scheme-langserver # Chez LSP
       llvm # Multilanguage toolchain, compiles LLVM-IR
       nimble # package manager for Nim
@@ -173,7 +172,8 @@ in {
       wiremix # TUI pipewire mixer
       fetch # stupidly fancy fastfetch 
       catnip # TUI audio visualizer
-
+      fish # alt shell to try out
+      
       ##  Terminal emulators, still trying new ones  ##
       ghostty
       foot
@@ -184,11 +184,19 @@ in {
     ];
   };
 
-  services.guix.enable = false;
-
+  services = {
+    guix.enable = false;
+    gvfs.enable = true;
+  };
+  
+  programs = {
+    luciole.enable = true;
+    umbriel.enable = true;
+    virt-manager.enable = true;
+  };
+  
 ##  UmbrielWM Config  ##
 
-  programs.umbriel.enable = true;
   home-manager.users.cryptix = { config, ... }: {
     imports = [
       ../modules/niri.nix
@@ -269,8 +277,6 @@ in {
     home.stateVersion = "25.11";
   };
 
-  programs.luciole.enable = true;
-  services.gvfs.enable = true;
 
 ##  Virtual Machine  ##
   systemd.services.libvirtd.environment = {
@@ -295,6 +301,5 @@ in {
     };
 
   };
-  programs.virt-manager.enable = true;
   
 }
