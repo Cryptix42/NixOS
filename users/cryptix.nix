@@ -187,6 +187,23 @@ in {
   services = {
     guix.enable = false;
     gvfs.enable = true;
+    samba = { enable = true; smbd.enable = true; };
+    samba.settings = {
+      global = {
+        "invalid users" = [
+          "root"
+        ];
+        "passwd program" = "/run/wrappers/bin/passwd %u";
+        security = "user";
+      };
+      public = {
+        browseable = "yes";
+        comment = "Public samba share.";
+        "guest ok" = "yes";
+        path = "/srv/public";
+        "read only" = "yes";
+      };
+    };
   };
   
   programs = {
