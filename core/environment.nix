@@ -11,6 +11,7 @@
       flakeup = "nix flake update";
       ".." = "cd ..";
       publicip = "curl https://ipinfo.io/ip";
+      ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
     };
     extraInit = '' export PATH="$HOME/.guix-profile/bin:$HOME/.config/guix/current/bin:$PATH"; '';
     systemPackages = with pkgs; [

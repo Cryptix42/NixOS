@@ -16,7 +16,7 @@ let
       spectrum_frame_rate = 30;
     };
     bar.default = {
-      background_opacity = 0.69999998435378075;
+      background_opacity = 0.6999999843537807;
       center = [
         "workspaces"
         "clock"
@@ -44,10 +44,10 @@ let
     };
     config_version = 20;
     desktop_widgets.enabled = false;
-    dock.background_opacity = 0.59999998658895493;
+    dock.background_opacity = 0.5999999865889549;
     location.address = "Emigsville, PA";
     lockscreen = {
-      blur_intensity = 0.099999997764825821;
+      blur_intensity = 0.09999999776482582;
       blurred_desktop = true;
       tint_intensity = 0.4999999888241291;
     };
@@ -154,8 +154,8 @@ let
         "lockscreen-login-box@HDMI-A-1"
       ];
     };
-    notification.background_opacity = 0.59999998658895493;
-    osd.background_opacity = 0.59999998658895493;
+    notification.background_opacity = 0.5999999865889549;
+    osd.background_opacity = 0.5999999865889549;
     plugin_settings = {
       "dmopp/nixos-updates" = {
         flake_dir = "/home/cryptix/NixOS";

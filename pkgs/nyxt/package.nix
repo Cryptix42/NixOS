@@ -110,7 +110,7 @@ let
   # Prebuilt CEF minimal SDK, the same one Flathub builds against (CEF 150).
   cefSdk = fetchurl {
     url = "https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_linux64_minimal.tar.bz2";
-    sha256 = "d63964452b43b1272c6a3a2884e1b6626894662b8a10dab76304bd9fe6d1dea8";
+    sha256 = "2Uwk/iAIUctVW2f1NMDtrSXY8sa818wRM57okti8ME4=";
   };
 
   # Every Lisp dependency pinned in ocicl.csv, vendored by upstream.

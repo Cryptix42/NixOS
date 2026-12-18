@@ -171,7 +171,9 @@ in {
       fetch # stupidly fancy fastfetch 
       catnip # TUI audio visualizer
       fish # alt shell to try out
-      
+      nix-search-tv
+      tv
+                   
       ##  Terminal emulators, still trying new ones  ##
       ghostty
       foot
@@ -218,6 +220,7 @@ in {
       ../home/dot-files/ghostty.nix
       inputs.umbriel.homeModules.default
     ];
+    programs.nix-search-tv.enableTelevisionIntegration = true;
     programs.umbriel = {
       enable = true;
       settings = {
