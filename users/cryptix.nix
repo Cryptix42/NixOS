@@ -4,14 +4,12 @@ let
   desert-dark-icon-theme = pkgs.stdenvNoCC.mkDerivation {
     pname = "desert-dark-icons";
     version = "2025-12-08";
-
     src = pkgs.fetchFromGitHub {
       owner = "L4ki";
       repo = "Desert-Plasma-Themes";
       rev = "main"; # Pin to a specific commit hash for reproducibility
       hash = "sha256-p26enJqNhV+tEhRG7tqP5lOlgYie0GmNpETl3VJlE7Q="; # Replace with actual hash on first build
     };
-
     installPhase = ''
       mkdir -p $out/share/icons
       cp -r "Desert Icons Themes/Desert-Dark-Icons" $out/share/icons/

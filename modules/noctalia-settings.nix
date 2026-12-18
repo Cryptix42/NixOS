@@ -10,9 +10,13 @@
 { pkgs ? import <nixpkgs> { } }:
 let
   settings = {
+    accessibility.ui_scale = 1.300000011920929;
+    audio = {
+      enable_overdrive = true;
+      spectrum_frame_rate = 30;
+    };
     bar.default = {
       background_opacity = 0.69999998435378075;
-      capsule = true;
       center = [
         "workspaces"
         "clock"
@@ -39,44 +43,7 @@ let
       start = [ "session" "control-center" "launcher" "sysmon" "battery" "widget" ];
     };
     config_version = 20;
-    desktop_widgets = {
-      grid = {
-        cell_size = 16;
-        major_interval = 4;
-        visible = true;
-      };
-      schema_version = 2;
-      widget = {
-        desktop-widget-0000000000000001 = {
-          box_height = 0.0;
-          box_width = 0.0;
-          cx = 170.0;
-          cy = 204.0;
-          output = "eDP-1";
-          placement_height = 1080.0;
-          placement_width = 1920.0;
-          rotation = 0.0;
-          settings.background = false;
-          type = "fancy_audio_visualizer";
-        };
-        desktop-widget-0000000000000002 = {
-          box_height = 96.0;
-          box_width = 288.0;
-          cx = 160.0;
-          cy = 412.0;
-          output = "eDP-1";
-          placement_height = 1080.0;
-          placement_width = 1920.0;
-          rotation = 0.0;
-          settings = {
-            bands = 32;
-            show_when_idle = true;
-          };
-          type = "audio_visualizer";
-        };
-      };
-      widget_order = [ "desktop-widget-0000000000000001" "desktop-widget-0000000000000002" ];
-    };
+    desktop_widgets.enabled = false;
     dock.background_opacity = 0.59999998658895493;
     location.address = "Emigsville, PA";
     lockscreen = {
@@ -85,40 +52,107 @@ let
       tint_intensity = 0.4999999888241291;
     };
     lockscreen_widgets = {
+      enabled = false;
       grid = {
         cell_size = 16;
         major_interval = 4;
         visible = true;
       };
       schema_version = 2;
-      widget."lockscreen-login-box@eDP-1" = {
-        box_height = 196.0;
-        box_width = 720.0;
-        cx = 960.0;
-        cy = 961.0;
-        output = "eDP-1";
-        placement_height = 1080.0;
-        placement_width = 1920.0;
-        rotation = 0.0;
-        settings = {
-          background_color = "surface_container";
-          background_opacity = 0.88;
-          background_radius = 12.0;
-          center_password_text = false;
-          input_opacity = 1.0;
-          input_radius = 6.0;
-          layout = "regular";
-          show_caps_lock = true;
-          show_keyboard_layout = true;
-          show_login_button = true;
-          show_media = true;
-          show_session_buttons = true;
-          show_unlock_hint = true;
-          show_weather = true;
+      widget = {
+        "lockscreen-login-box@DP-3" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 1280.0;
+          cy = 1258.0;
+          output = "DP-3";
+          placement_height = 1440.0;
+          placement_width = 2560.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
         };
-        type = "login_box";
+        "lockscreen-login-box@HDMI-A-1" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.0;
+          cy = 898.0;
+          output = "HDMI-A-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
+        "lockscreen-login-box@eDP-1" = {
+          box_height = 196.0;
+          box_width = 720.0;
+          cx = 960.0;
+          cy = 961.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
       };
-      widget_order = [ "lockscreen-login-box@eDP-1" ];
+      widget_order = [
+        "lockscreen-login-box@eDP-1"
+        "lockscreen-login-box@DP-3"
+        "lockscreen-login-box@HDMI-A-1"
+      ];
     };
     notification.background_opacity = 0.59999998658895493;
     osd.background_opacity = 0.59999998658895493;
@@ -129,6 +163,11 @@ let
       };
       "dmopp/settings-to-nix".target_path = "/home/cryptix/NixOS/modules/noctalia-settings.nix";
       "mindnbytes/nix-status".flake_dir = "/home/cryptix/NixOS";
+      "noctalia/wallhaven" = {
+        api_key = "TjZoLsXEh3d5269dXLoto7Li2pl7Uuv8";
+        browser_placement = "floating";
+        download_dir = "/home/cryptix/Pictures/Wallpapers";
+      };
     };
     plugins.enabled = [
       "noctalia/wallhaven"
@@ -138,31 +177,57 @@ let
       "naijnus/flatpak-bg"
       "nightwatch75/file-search"
       "samuelskovbakke/calculator-plus"
+      "barrulus/umbriel-shaders"
+      "muhammadessam/umbriel-monitor-control"
     ];
     shell = {
+      animation = {
+        enabled = false;
+        speed = 4.0;
+      };
+      corner_radius_scale = 0.0;
+      external_ip_enabled = true;
+      font_family = "GoMono Nerd Font";
+      launcher = {
+        app_grid = true;
+        compact = true;
+      };
       niri_overview_type_to_launch_enabled = true;
-      panel.transparency_mode = "glass";
+      panel = {
+        border_color = "primary_container";
+        clipboard_placement = "attached";
+        polkit_placement = "attached";
+      };
       password_style = "random";
       polkit_agent = true;
+      popup_shadows = false;
       settings_show_advanced = true;
+      shadow.alpha = 0.36999999172985554;
+      show_close_buttons = false;
       umbriel_audio_provider_enabled = true;
     };
     theme = {
-      mode = "dark";
-      source = "wallpaper";
+      builtin = "Noctalia";
+      community_palette = "Occult Umbral";
+      pure_black_dark = true;
+      shell_mode = "dark";
+      source = "community";
       templates = {
         builtin_ids = [
           "alacritty"
           "btop"
           "cava"
           "emacs"
+          "foot"
           "gtk3"
           "gtk4"
           "ghostty"
           "kitty"
+          "luciole"
           "niri"
           "qt"
           "umbriel"
+          "wezterm"
         ];
         community_ids = [
           "qutebrowser"
@@ -178,21 +243,26 @@ let
           "fastfetch"
           "obs"
           "zathura"
+          "thunar"
+          "eza"
           "fzf"
           "tmux"
           "yazi"
         ];
       };
-      wallpaper_scheme = "m3-rainbow";
+      wallpaper_scheme = "dysfunctional";
     };
     wallpaper = {
-      directory = "~/Pictures/wallpapers";
+      directory = "/home/cryptix/Pictures/Wallpapers";
       fill_color = "on_secondary";
-      fill_mode = "span";
+      fill_mode = "center";
+      transition = [ "crt" ];
       transition_on_startup = true;
     };
+    weather.unit = "imperial";
     widget = {
       bar.type = "naijnus/flatpak-bg:bar";
+      clock.format = "{:%I:%M %p}";
       file-search.type = "nightwatch75/file-search:file-search";
       status.type = "mindnbytes/nix-status:status";
       updates.type = "dmopp/nixos-updates:updates";
