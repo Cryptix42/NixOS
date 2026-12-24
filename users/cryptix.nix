@@ -29,7 +29,7 @@ in {
   users.users.cryptix = {
     isNormalUser = true;
     description = "Jonathan";
-    extraGroups = [ "guixBuild" "networkmanager" "wheel" "libvirtd" "kvm" ];
+    extraGroups = [ "guixBuild" "networkmanager" "wheel" "libvirtd" "kvm" "bookorbit" ];
     shell = pkgs.zsh;
     packages = with pkgs; [ 
 
@@ -189,6 +189,7 @@ in {
   services = {
     guix.enable = false;
     gvfs.enable = true;
+    bookorbit = { enable = true; openFirewall = true; };
     qbittorrent = { enable = true; webuiPort = 8080; torrentingPort = 6881; openFirewall = true; };
     samba = { enable = true; smbd.enable = true; };
     samba.settings = {
