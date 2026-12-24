@@ -173,6 +173,7 @@ in {
       fish # alt shell to try out
       nix-search-tv
       tv
+      qbittorrent-cli # CLI torrent client
                    
       ##  Terminal emulators, still trying new ones  ##
       ghostty
@@ -187,6 +188,7 @@ in {
   services = {
     guix.enable = false;
     gvfs.enable = true;
+    qbittorrent-nox = { enable = true; webuiPort = 8080; torrentingPort = 6881; openFirewall = true; };
     samba = { enable = true; smbd.enable = true; };
     samba.settings = {
       global = {
